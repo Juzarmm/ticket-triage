@@ -6,7 +6,7 @@ Sort a customer support ticket with a language model. The app returns a **catego
 - API docs: https://ticket-triage-tnps.onrender.com/docs
 - Spend today: https://ticket-triage-tnps.onrender.com/usage
 
-> The live demo runs on a free Render plan. It sleeps after 15 minutes without use, so the first load can take about 50 seconds. The database resets when the service restarts.
+> The live demo runs on a free Render plan. A scheduled job in the [profile repo](https://github.com/Juzarmm/Juzarmm/blob/main/.github/workflows/keep-awake.yml) pings it every 10 minutes from about 06:00 to 17:00 UTC, so it is usually awake in that window. Outside that window it sleeps after 15 minutes without use, and the first load can take about 50 seconds. The database resets when the service restarts.
 
 ## What it does
 
