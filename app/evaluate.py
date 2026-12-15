@@ -9,6 +9,7 @@ Usage:
 import argparse
 import json
 import sys
+import time
 from dataclasses import dataclass
 from pathlib import Path
 
@@ -66,7 +67,7 @@ def score(tickets, predictions):
     }
 
 
-def run_llm(tickets, llm, budget):
+def run_llm(tickets, llm, budget, delay=0.0):
     """Ask the model about every ticket. Return (predictions, spent_usd, errors)."""
     service = TriageService(llm, budget)
     predictions = []
@@ -80,18 +81,20 @@ def run_llm(tickets, llm, budget):
             errors.append(str(error))
             continue
         predictions.append((result.category, result.priority))
+        if delay:
+            time.sleep(delay)
     # Read the spend from the budget: a failed answer still costs money.
     spent = round(budget.spend_today()["spent_usd"] - spent_before, 6)
     return predictions, spent, errors
 
 
-def evaluate(tickets, llm=None, budget=None):
+def evaluate(tickets, llm=None, budget=None, delay=0.0):
     """Score keyword rules always, and the model too when an llm client is given."""
     tickets = list(tickets)
     keyword_predictions = [classify_keywords(ticket.text) for ticket in tickets]
     report = {"keyword": score(tickets, keyword_predictions)}
     if llm is not None:
-        predictions, spent, errors = run_llm(tickets, llm, budget)
+        predictions, spent, errors = run_llm(tickets, llm, budget, delay=delay)
         llm_report = score(tickets, predictions)
         llm_report["cost_usd"] = spent
         llm_report["errors"] = errors
@@ -121,6 +124,12 @@ def main(argv=None):
     parser.add_argument("--limit", type=int, default=None, help="only use the first N tickets")
     parser.add_argument("--baseline-only", action="store_true", help="score keyword rules, skip the model")
     parser.add_argument("--json", action="store_true", help="print the raw report as JSON")
+    parser.add_argument(
+        "--delay",
+        type=float,
+        default=0.0,
+        help="seconds to wait between model calls (use 4 on a free tier)",
+    )
     args = parser.parse_args(argv)
     try:
         tickets = load_tickets(args.file)
@@ -132,7 +141,7 @@ def main(argv=None):
         else:
             llm = LLMClient()
             budget = Budget(llm.model)
-            report = evaluate(tickets, llm=llm, budget=budget)
+            report = evaluate(tickets, llm=llm, budget=budget, delay=args.delay)
             model = llm.model
         if args.json:
             print(json.dumps(report, indent=2))
