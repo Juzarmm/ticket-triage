@@ -1,0 +1,30 @@
+{"text": "I was charged twice for my November subscription. Please look at my invoice.", "category": "billing", "priority": "high"}
+{"text": "I cancelled last week but I was still charged today. I want a refund.", "category": "billing", "priority": "high"}
+{"text": "Where can I download the receipts for my last three payments?", "category": "billing", "priority": "normal"}
+{"text": "If I switch from the Starter plan to the Team plan, how does that change my monthly bill?", "category": "billing", "priority": "normal"}
+{"text": "I forgot my password and the reset email never arrives. I cannot get into my account.", "category": "account", "priority": "high"}
+{"text": "How do I turn on two-factor authentication for my login?", "category": "account", "priority": "normal"}
+{"text": "Please change the email address on my account to my new address.", "category": "account", "priority": "normal"}
+{"text": "Someone logged into my account from another country. I think it was hacked.", "category": "account", "priority": "urgent"}
+{"text": "The app crashes every time I open the Reports page. I cannot get my work done.", "category": "bug", "priority": "high"}
+{"text": "The export button opens a blank page and nothing is downloaded.", "category": "bug", "priority": "high"}
+{"text": "After the latest update, dates on tasks show the wrong month.", "category": "bug", "priority": "normal"}
+{"text": "The whole dashboard is down for all users right now. Nothing loads for anyone.", "category": "bug", "priority": "urgent"}
+{"text": "How do I share a report with a teammate?", "category": "how_to", "priority": "normal"}
+{"text": "Where is the setting to turn off email notifications?", "category": "how_to", "priority": "normal"}
+{"text": "How can I connect my calendar to the app?", "category": "how_to", "priority": "normal"}
+{"text": "Is there a guide that shows how to import a CSV file? No rush, it is for next week.", "category": "how_to", "priority": "low"}
+{"text": "It would be nice to have a dark mode.", "category": "feature_request", "priority": "low"}
+{"text": "Please add a Slack integration so we get alerts in our channel.", "category": "feature_request", "priority": "low"}
+{"text": "Can you add export to Excel? My team asks for it often.", "category": "feature_request", "priority": "low"}
+{"text": "Please add a way to schedule reports every Monday. We do it by hand now.", "category": "feature_request", "priority": "low"}
+{"text": "Are you hiring? I would like to send my resume.", "category": "other", "priority": "low"}
+{"text": "We need a signed data processing agreement for our security review before Friday. Who can sign it?", "category": "other", "priority": "high"}
+{"text": "Our team loves the new design. Great job on the release!", "category": "other", "priority": "low"}
+{"text": "Do you have an office in Berlin that I can visit?", "category": "other", "priority": "low"}
+{"text": "My card was billed two times this month and nobody answers my emails.", "category": "billing", "priority": "high"}
+{"text": "The Save button does nothing since this morning and I am stuck on one task.", "category": "bug", "priority": "high"}
+{"text": "Our whole team can no longer sign in. Everyone sees an error page.", "category": "account", "priority": "urgent"}
+{"text": "Could you make it possible to tag teammates in comments? We would use it a lot.", "category": "feature_request", "priority": "low"}
+{"text": "What is the way to get a list of all my tasks out as a spreadsheet?", "category": "how_to", "priority": "normal"}
+{"text": "Your service is not working for anyone in our office. We cannot send anything.", "category": "bug", "priority": "urgent"}
